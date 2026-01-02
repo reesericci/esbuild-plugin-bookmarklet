@@ -49,7 +49,7 @@ plugins: [bookmarkletPlugin]
 ### Deno
 ```javascript
 import * as esbuild from "https://deno.land/x/esbuild@v0.17.11/mod.js";
-import bookmarkletPlugin from "https://deno.land/x/esbuild_plugin_bookmarklet@{VERSION}/main.js" 
+import bookmarkletPlugin from "https://deno.land/x/esbuild_plugin_bookmarklet@{VERSION}/mod.js" 
 
 esbuild.build({
   entryPoints: ['index.js'], // points to normal javascript
