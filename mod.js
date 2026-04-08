@@ -19,14 +19,11 @@ const bookmarkletPlugin = {
         throw new Error("Unable to access outputFiles. This is likely due to `write` being set to true.")
       }
       const encoder = new TextEncoder()
-      const js = result.outputFiles.find(f => f.path.match(/\.js$/))
-      const modified = encodeURI("javascript:void " + js.text)
-      js.contents = encoder.encode(modified)
-      await Deno.writeTextFile(js.path, js.text)     
-    })
-
-    build.onDispose(() => {
-	    Deno.exit(0)
+      const js = result.outputFiles.filter(f => f.path.match(/\.js$/))
+      Promise.all(js.map(async (el) => {
+        const modified = encoder.encode(encodeURI("javascript:void " + el.text))
+        await Deno.writeTextFile(el.path, el.text)
+      }))     
     })
   },
 }
